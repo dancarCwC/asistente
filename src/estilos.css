@@ -1,0 +1,88 @@
+:root {
+  --fondo: #f6f7f9; --superficie: #ffffff; --borde: #e3e6eb; --texto: #1d2330; --suave: #6b7385;
+  --primario: #2f6fed; --primario-txt: #fff; --peligro: #d64545; --hoy: #eaf1ff; --sel: #2f6fed;
+  --radio: 10px; --sombra: 0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.04);
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --fondo:#14171d; --superficie:#1c2028; --borde:#2b313c; --texto:#e7eaf0; --suave:#8b93a5;
+          --hoy:#1f2a40; --sombra: 0 1px 3px rgba(0,0,0,.4); }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font: 14px/1.4 "Segoe UI", system-ui, sans-serif; background: var(--fondo); color: var(--texto);
+       display: grid; grid-template-rows: auto 1fr auto; }
+.oculto { display: none !important; }
+
+.btn { border: 1px solid var(--borde); background: var(--superficie); color: var(--texto); border-radius: 8px;
+       padding: 7px 14px; cursor: pointer; font: inherit; }
+.btn:hover { filter: brightness(.97); }
+.btn.primario { background: var(--primario); color: var(--primario-txt); border-color: var(--primario); }
+.btn.peligro { color: var(--peligro); }
+.btn.icono { padding: 4px 12px; font-size: 18px; }
+.btn.enlace { border: none; background: none; color: var(--primario); padding: 0; }
+
+.barra { padding: 14px 18px 8px; }
+.frase { display: flex; gap: 8px; }
+.frase input { flex: 1; padding: 11px 14px; border-radius: var(--radio); border: 1px solid var(--borde);
+               background: var(--superficie); color: var(--texto); font: inherit; font-size: 15px; box-shadow: var(--sombra); }
+.frase input:focus { outline: 2px solid var(--primario); outline-offset: -1px; }
+.vista-previa { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; color: var(--suave); }
+.chip { background: var(--superficie); border: 1px solid var(--borde); border-radius: 999px; padding: 2px 10px; color: var(--texto); }
+.chip.falta { border-style: dashed; color: var(--suave); }
+
+.contenido { display: grid; grid-template-columns: 1fr 340px; gap: 14px; padding: 6px 18px 10px; min-height: 0; }
+.calendario, .panel { background: var(--superficie); border: 1px solid var(--borde); border-radius: var(--radio);
+                      box-shadow: var(--sombra); min-height: 0; }
+.calendario { display: grid; grid-template-rows: auto auto 1fr; padding: 12px; }
+.cal-cabecera { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.cal-cabecera h2 { flex: 1; margin: 0; font-size: 18px; text-align: center; }
+.dias-semana, .rejilla { display: grid; grid-template-columns: repeat(7, 1fr); }
+.dias-semana span { text-align: center; color: var(--suave); font-size: 12px; padding-bottom: 4px; }
+.rejilla { grid-auto-rows: 1fr; gap: 4px; min-height: 0; }
+.celda { border: 1px solid var(--borde); border-radius: 8px; padding: 4px 5px; overflow: hidden; cursor: pointer;
+         display: flex; flex-direction: column; gap: 2px; min-height: 0; background: none; color: inherit; font: inherit; text-align: left; }
+.celda.fuera { opacity: .4; }
+.celda.hoy { background: var(--hoy); }
+.celda.sel { outline: 2px solid var(--sel); outline-offset: -2px; }
+.celda .num { font-size: 12px; font-weight: 600; }
+.mini { font-size: 11px; border-radius: 4px; padding: 0 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        border-left: 3px solid var(--c, var(--primario)); background: color-mix(in srgb, var(--c, var(--primario)) 14%, transparent); }
+.mini.hecho { text-decoration: line-through; opacity: .5; }
+.mas { font-size: 11px; color: var(--suave); }
+
+.panel { display: flex; flex-direction: column; padding: 12px; overflow: hidden; }
+.pestanas { display: flex; gap: 4px; }
+.pestana { flex: 1; border: none; background: none; color: var(--suave); padding: 6px; border-radius: 6px; cursor: pointer; font: inherit; }
+.pestana.activa { background: var(--hoy); color: var(--texto); font-weight: 600; }
+.panel h3 { margin: 10px 2px 6px; font-size: 14px; }
+.lista { list-style: none; margin: 0; padding: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+.item { display: grid; grid-template-columns: auto 1fr; gap: 8px; padding: 8px; border-radius: 8px; border: 1px solid var(--borde);
+        border-left: 4px solid var(--c, var(--primario)); cursor: pointer; }
+.item:hover { background: var(--fondo); }
+.item.hecho .tit { text-decoration: line-through; color: var(--suave); }
+.item input { margin-top: 3px; }
+.tit { font-weight: 600; }
+.meta { color: var(--suave); font-size: 12px; }
+.urgente { color: var(--peligro); font-weight: 600; }
+.vacio { color: var(--suave); text-align: center; margin-top: 30px; }
+
+.pie { display: flex; gap: 12px; align-items: center; padding: 6px 18px 10px; color: var(--suave); font-size: 12px; }
+
+dialog { border: 1px solid var(--borde); border-radius: 14px; background: var(--superficie); color: var(--texto); width: min(480px, 92vw); padding: 18px; }
+dialog::backdrop { background: rgba(0,0,0,.35); }
+.form-tarea { display: flex; flex-direction: column; gap: 10px; }
+.form-tarea h3 { margin: 0; }
+.form-tarea label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--suave); flex: 1; }
+.form-tarea input, .form-tarea select, .form-tarea textarea { font: inherit; font-size: 14px; padding: 7px 9px; border-radius: 7px;
+  border: 1px solid var(--borde); background: var(--fondo); color: var(--texto); }
+.form-tarea .check { flex-direction: row; align-items: center; color: var(--texto); }
+.fila { display: flex; gap: 10px; }
+.acciones { display: flex; gap: 8px; margin-top: 4px; }
+.espacio { flex: 1; }
+
+.aviso { position: fixed; bottom: 46px; left: 50%; transform: translateX(-50%); background: var(--texto); color: var(--fondo);
+         padding: 8px 16px; border-radius: 8px; box-shadow: var(--sombra); display: flex; gap: 12px; align-items: center; }
+.aviso button { background: none; border: none; color: #8fb3ff; cursor: pointer; font: inherit; font-weight: 600; }
+
+@media (max-width: 860px) { .contenido { grid-template-columns: 1fr; grid-template-rows: 1fr 300px; } }

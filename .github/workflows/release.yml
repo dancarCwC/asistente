@@ -1,0 +1,48 @@
+# Al subir una etiqueta "v1.2.3" GitHub compila el instalador de Windows,
+# lo firma para el actualizador y publica latest.json en Releases.
+# La app instalada lo detecta sola y se actualiza sin desinstalar.
+name: Publicar versión
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      - run: npm ci
+      - run: npm test
+
+      - name: Pruebas de Rust
+        run: cargo test --release --manifest-path src-tauri/Cargo.toml
+
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          tagName: ${{ github.ref_name }}
+          releaseName: 'Asistente ${{ github.ref_name }}'
+          releaseBody: 'Descarga el instalador .exe. Si ya tienes la app, se actualizará sola.'
+          releaseDraft: false
+          prerelease: false
+          includeUpdaterJson: true

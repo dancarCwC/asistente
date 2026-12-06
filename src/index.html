@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asistente</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header class="barra">
+    <form id="form-frase" class="frase" autocomplete="off">
+      <input id="entrada" maxlength="500" placeholder='Escribe o dicta (Win + H): "examen de inglés 2 este viernes a las 10"' autofocus>
+      <button type="submit" class="btn primario">Agregar</button>
+    </form>
+    <div id="vista-previa" class="vista-previa oculto" aria-live="polite"></div>
+  </header>
+
+  <main class="contenido">
+    <section class="calendario">
+      <div class="cal-cabecera">
+        <button id="mes-ant" class="btn icono" title="Mes anterior">‹</button>
+        <h2 id="titulo-mes"></h2>
+        <button id="mes-sig" class="btn icono" title="Mes siguiente">›</button>
+        <button id="ir-hoy" class="btn">Hoy</button>
+      </div>
+      <div class="dias-semana">
+        <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span><span>Vie</span><span>Sáb</span><span>Dom</span>
+      </div>
+      <div id="rejilla" class="rejilla"></div>
+    </section>
+
+    <aside class="panel">
+      <div class="pestanas">
+        <button class="pestana activa" data-vista="dia" id="tab-dia">Día</button>
+        <button class="pestana" data-vista="proximos">Próximos</button>
+        <button class="pestana" data-vista="pendientes">Atrasados</button>
+      </div>
+      <h3 id="titulo-panel"></h3>
+      <ul id="lista" class="lista"></ul>
+      <p id="vacio" class="vacio oculto">Nada por aquí 🎉</p>
+    </aside>
+  </main>
+
+  <footer class="pie">
+    <span id="version"></span>
+    <button id="btn-act" class="btn enlace">Buscar actualizaciones</button>
+    <span id="estado-act"></span>
+  </footer>
+
+  <dialog id="dlg">
+    <form id="form-tarea" method="dialog" class="form-tarea">
+      <h3 id="dlg-titulo">Tarea</h3>
+      <label>Título <input name="titulo" maxlength="200" required></label>
+      <div class="fila">
+        <label>Tipo
+          <select name="tipo">
+            <option value="examen">Examen</option>
+            <option value="tarea">Tarea</option>
+            <option value="laboratorio">Laboratorio</option>
+            <option value="exposicion">Exposición</option>
+            <option value="proyecto">Proyecto</option>
+            <option value="evento">Evento</option>
+            <option value="recordatorio">Recordatorio</option>
+          </select>
+        </label>
+        <label>Materia <input name="materia" maxlength="100" list="materias"></label>
+      </div>
+      <div class="fila">
+        <label>Fecha <input type="date" name="fecha"></label>
+        <label>Hora <input type="time" name="hora"></label>
+      </div>
+      <label>Notas <textarea name="notas" maxlength="2000" rows="3"></textarea></label>
+      <label class="check"><input type="checkbox" name="importante"> Importante</label>
+      <div class="acciones">
+        <button type="button" id="dlg-borrar" class="btn peligro">Eliminar</button>
+        <span class="espacio"></span>
+        <button type="button" id="dlg-cancelar" class="btn">Cancelar</button>
+        <button type="submit" class="btn primario">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+  <datalist id="materias"></datalist>
+  <div id="aviso" class="aviso oculto" role="status"></div>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permisos mínimos: solo la ventana principal, sin acceso a archivos, shell ni red.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}
